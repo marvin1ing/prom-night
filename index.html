@@ -1365,7 +1365,7 @@ function makeFilmGL(canvas, preserve) {
     if (student) {
       const open = st.headshots === 'open' && st.voting === 'closed';
       html += `<div class="card-n"><h2>${esc(t('photoT'))}</h2>`
-        + (open ? `<p>${esc(t('photoHint'))}</p>` + (m.photoSource === 'school' ? `<p>${esc(t('photoFromSchool'))}</p>` : '') + (!m.photo && !localHead ? `<p>${esc(t('noPhotoYet'))}</p>` : '')
+        + (open ? `<p>${esc(t('photoHint'))}</p>` + (!m.photo && !localHead ? `<p>${esc(t('noPhotoYet'))}</p>` : '')
           + `<button type="button" class="btn btn-wax" id="me-upload">${esc(t(m.photo || localHead ? 'changePhoto' : 'uploadPhoto'))}</button>`
           : `<p>${esc(t('photosClosed'))}</p>`) + '</div>';
     } else {

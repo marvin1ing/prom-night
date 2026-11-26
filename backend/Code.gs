@@ -255,7 +255,7 @@ const ADMIN = {
     return {
       settings: Object.assign(settings_(), { developedNow: isDeveloped_(settings_()) }),
       people: { total: all.length, students: students.length, voted: all.filter(p => p.voted).length },
-      headshots: { self: students.filter(p => p.photoSource === 'self').length, school: students.filter(p => p.photoSource === 'school').length, none: students.filter(p => !p.photoId).length },
+      headshots: { self: students.filter(p => p.photoSource === 'self').length, school: students.filter(p => p.photoSource === 'school').length, none: students.filter(p => p.photoSource !== 'self').length },
       album: { photos: albumRows_().filter(r => !r.deleted).length, cameras: all.filter(p => Number(p.shots) > 0).length },
       school: { folder: PropertiesService.getScriptProperties().getProperty('SCHOOL_PHOTO_FOLDER_ID') || '', staged: schoolRows_().length },
       sources: students.reduce((o, p) => { o[p.id] = p.photoSource || ''; return o; }, {}),
@@ -423,17 +423,19 @@ function newCode_(sh) {
   }
 }
 function meView_(p) {
-  return { id: p.id, name: p.name, en: p.en, class: p.class, role: p.role, list: p.list, photo: p.photoId ? photoUrl_(p.photoId, 600) : '', photoSource: p.photoSource, voted: !!p.voted, shots: Number(p.shots) || 0, shotsMax: SHOTS_PER_ROLL };
+  return { id: p.id, name: p.name, en: p.en, class: p.class, role: p.role, list: p.list, photo: shownPhoto_(p, 600), photoSource: p.photoSource, voted: !!p.voted, shots: Number(p.shots) || 0, shotsMax: SHOTS_PER_ROLL };
 }
 function rosterPublic_() {
   const cache = CacheService.getScriptCache();
   const hit = cache.get('roster');
   if (hit) return JSON.parse(hit);
   const list = peopleRows_().filter(p => p.role === 'student')
-    .map(p => ({ id: p.id, name: p.name, en: p.en, class: p.class, list: p.list, photo: p.photoId ? photoUrl_(p.photoId, 300) : '' }));
+    .map(p => ({ id: p.id, name: p.name, en: p.en, class: p.class, list: p.list, photo: shownPhoto_(p, 300) }));
   cache.put('roster', JSON.stringify(list), 120);
   return list;
 }
+/** Only self-uploaded headshots are shown. People without one show their initials. School photos stay paired in the desk but are not displayed. */
+function shownPhoto_(p, w) { return p.photoId && p.photoSource === 'self' ? photoUrl_(p.photoId, w) : ''; }
 function clearCache_() { CacheService.getScriptCache().remove('roster'); }
 function settings_() {
   const v = ss_().getSheetByName('Settings').getDataRange().getValues();
