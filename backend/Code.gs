@@ -169,7 +169,7 @@ const ACTIONS = {
     const p = person_(req.code);
     if (p.role !== 'student') throw new Error('not_student');
     const s = settings_();
-    if (s.headshots !== 'open' || s.voting !== 'closed') throw new Error('headshots_closed');
+    if (s.headshots !== 'open') throw new Error('headshots_closed');
     const blob = imageBlob_(req.data, p.id + '_' + Date.now() + '.jpg');
     return withLock_(() => {
       const fresh = person_(req.code);

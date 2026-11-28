@@ -1363,7 +1363,7 @@ function makeFilmGL(canvas, preserve) {
     let html = `<div class="parch me-card">${avatar(photo, 'me-photo')}<div class="me-text"><span class="me-name">${esc(m.name)}</span>`
       + (m.en ? `<span class="me-en">${esc(m.en)}</span>` : '') + `<span class="me-en">${esc(m.class)}</span><span class="chip me-tag">${esc(tag)}</span></div></div>`;
     if (student) {
-      const open = st.headshots === 'open' && st.voting === 'closed';
+      const open = st.headshots === 'open';
       html += `<div class="card-n"><h2>${esc(t('photoT'))}</h2>`
         + (open ? `<p>${esc(t('photoHint'))}</p>` + (!m.photo && !localHead ? `<p>${esc(t('noPhotoYet'))}</p>` : '')
           + `<button type="button" class="btn btn-wax" id="me-upload">${esc(t(m.photo || localHead ? 'changePhoto' : 'uploadPhoto'))}</button>`
